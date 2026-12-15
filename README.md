@@ -31,6 +31,7 @@ macOS can send sound to more than one speaker, but Bluetooth speakers then play 
 - 🎛️ **Bass, Mid & Treble**: for all speakers or each one, with 16 presets plus your own.
 - 🎚️ **Per-speaker volume and delay trim**.
 - 🔌 **Plug and play**: speakers that disconnect rejoin automatically.
+- 🎧 **SyncWave sound output** (optional): pick “SyncWave” as your Mac’s speaker and every app plays through all your speakers.
 
 ## Install
 
@@ -47,6 +48,19 @@ Full steps, permissions and uninstalling: [docs/INSTALL.md](docs/INSTALL.md).
 1. Connect your speakers and switch each one on in SyncWave.
 2. Drop an audio file on the window, or choose **System Audio**.
 3. Press **Calibrate all speakers** in a quiet room for the tightest sync.
+
+## SyncWave sound output (optional)
+
+Add **SyncWave** as a speaker in your Mac's sound settings, so Spotify, YouTube, games and every other app play through all your speakers, in sync.
+
+1. In SyncWave, choose **SyncWave › Install SyncWave Sound Output…** and enter your Mac password.
+2. Open **System Settings › Sound** (or the menu-bar volume icon) and pick **SyncWave** as the output.
+3. Keep the SyncWave app open while it's selected. Its sound goes to your speakers.
+
+- **Do you need it?** No. The **System Audio** button in the app does the same job without installing anything. The sound output just skips the "System Audio Recording" permission.
+- **Quality:** audio passes through untouched (lossless, up to 192 kHz, no resampling).
+- **Brief pause:** all sound pauses for about 2 seconds while it installs.
+- **Removing it:** choose **SyncWave › Remove SyncWave Sound Output…**.
 
 ## Requirements
 
