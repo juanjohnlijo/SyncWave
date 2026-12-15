@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>SyncWave</string>
+    <key>CFBundleDisplayName</key><string>SyncWave</string>
+    <key>CFBundleIdentifier</key><string>app.unison.Unison</string>
+    <key>CFBundleExecutable</key><string>SyncWave</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key><string>14.2</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+    <key>NSHumanReadableCopyright</key><string>Built by Juan</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key><string>Audio</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key><array><string>public.audio</string></array>
+        </dict>
+    </array>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>SyncWave uses the microphone only during calibration, to measure exactly when each speaker's sound arrives.</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>SyncWave captures your Mac's audio to play it in sync on all your selected speakers.</string>
+</dict>
+</plist>

@@ -1,0 +1,9 @@
+# Build products (rebuild with ./scripts/build-app.sh or ./scripts/release.sh)
+.build/
+build/
+dist/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+
+# macOS
+.DS_Store
