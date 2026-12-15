@@ -1,67 +1,118 @@
-# SyncWave — synchronized multi-speaker playback for macOS
+# SyncWave
 
-<img src="Resources/Logo.png" width="160" alt="SyncWave logo">
+<img src="Resources/Logo.png" width="140" alt="SyncWave logo">
 
-Plays the same audio on two or more output devices (wired, USB, HDMI, Bluetooth,
-AirPlay) at the same *acoustic* moment, with per-device latency compensation,
-continuous clock-drift correction and microphone-based latency calibration.
+**Play audio across multiple speakers. In sync.**
 
-Universal 2 app for macOS 14.2+ on Apple silicon and Intel (developed on an M1 MacBook Pro, macOS 27.2).
+SyncWave lets you play the same audio through two or more output devices at the same time, including wired, USB, HDMI, Bluetooth and AirPlay speakers.
 
-**Releasing:** `./scripts/release.sh` builds the signed DMG. See [docs/RELEASE.md](docs/RELEASE.md) for signing, notarization and supported systems, [docs/INSTALL.md](docs/INSTALL.md) for user install steps, and [docs/RELEASE-TEST-REPORT.md](docs/RELEASE-TEST-REPORT.md) for what was and wasn't tested.
+It automatically adjusts for device latency and clock differences to keep playback synchronized. It also includes microphone-based latency calibration.
 
-## Build & run
+**Compatibility:** macOS 14.2+ · Apple Silicon and Intel
+
+## Features
+
+- Synchronized playback across multiple speakers.
+- Per-device latency compensation.
+- Automatic clock-drift correction.
+- Microphone-based latency calibration.
+- Support for wired, USB, HDMI, Bluetooth and AirPlay devices.
+- Optional virtual audio output for system-wide playback.
+
+## Getting Started
+
+### Build and run
 
 ```bash
-./scripts/build-app.sh          # → build/SyncWave.app and build/syncwave-cli
+./scripts/build-app.sh
 open build/SyncWave.app
-swift test                      # sync-engine tests (no hardware needed)
 ```
 
-Diagnostics without the UI:
+This builds the macOS app and command-line tool.
+
+### Run tests
 
 ```bash
-build/syncwave-cli list                                  # devices, reported latency, accuracy
-build/syncwave-cli play song.flac --seconds 20 --path    # play on all speakers, print sync stats + signal path
-build/syncwave-cli calibrate                             # acoustic calibration
-build/syncwave-cli test                                  # click track on all speakers
+swift test
 ```
 
-## Synchronization: how it is measured
-
-See [docs/SYNC-ENGINE.md](docs/SYNC-ENGINE.md): architecture review, the calibration and verification method, and measured results on real speakers, limits included.
-
-## The SyncWave sound device (optional)
-
-In the app: **SyncWave › Install SyncWave Sound Output…** (asks for an administrator
-password in macOS's own dialog; the driver ships inside the app). For development,
-`scripts/install-driver.sh` installs the same virtual audio device called **SyncWave**. It
-appears in System Settings › Sound (Output and Input) and in the menu-bar sound
-menu. Pick it as the output and everything your Mac plays goes to SyncWave, which
-relays it in sync to your speakers. The app starts relaying automatically when you
-select it, and stops when you pick another output.
+### Command-line tools
 
 ```bash
-./scripts/build-app.sh                     # also builds build/SyncWave.driver
-sudo ./scripts/install-driver.sh           # restarts Core Audio (1–2 s of silence)
+build/syncwave-cli list
+build/syncwave-cli play song.flac --seconds 20 --path
+build/syncwave-cli calibrate
+build/syncwave-cli test
+```
+
+## SyncWave Audio Output (Optional)
+
+SyncWave includes an optional virtual audio device.
+
+Once installed, select **SyncWave** in System Settings → Sound → Output.
+
+Your Mac's audio will then be routed through SyncWave and played across your selected speakers.
+
+To install:
+
+```bash
+./scripts/build-app.sh
+sudo ./scripts/install-driver.sh
+```
+
+To uninstall:
+
+```bash
 sudo ./scripts/install-driver.sh --uninstall
 ```
 
-The device is a plain loopback (32-bit float stereo, 44.1–192 kHz, no resampling).
-The volume keys work on it; at 100 % the audio passes bit-for-bit. The SyncWave app
-must be running: with SyncWave selected and the app closed, the Mac is silent.
+**Note:** The SyncWave app must be running while the virtual output is selected.
 
-## Why not just use macOS "Multi-Output Device"?
+## Why SyncWave?
 
-A Multi-Output aggregate duplicates the stream to each device and resamples for
-drift, but it cannot add a different delay to each device. Bluetooth speakers then
-play ~150–250 ms behind wired ones, which is a clearly audible echo. SyncWave does not
-use an aggregate device for output.
+macOS Multi-Output Devices can play audio through multiple speakers, but they don't provide individual latency compensation for each device.
 
-## Architecture
+This can cause noticeable delays between wired and Bluetooth speakers.
 
+SyncWave addresses this with per-device timing adjustments and continuous synchronization.
+
+## Building from Source
+
+```bash
+./scripts/build-app.sh
 ```
-┌────────────── UI (SwiftUI, Sources/Unison) ──────────────┐
+
+The build produces:
+
+- `build/SyncWave.app` — macOS application
+- `build/syncwave-cli` — command-line tool
+- `build/SyncWave.driver` — virtual audio driver
+
+## Releasing
+
+Build a distributable DMG with:
+
+```bash
+./scripts/release.sh
+```
+
+For more information:
+
+- [Release Guide](docs/RELEASE.md)
+- [Installation Guide](docs/INSTALL.md)
+- [Release Test Report](docs/RELEASE-TEST-REPORT.md)
+- [Synchronization Engine](docs/SYNC-ENGINE.md)
+
+## Technical Details
+
+SyncWave uses a custom synchronization engine and does not rely on macOS Multi-Output Devices for playback.
+
+For details about its architecture, calibration process, accuracy and limitations, see [docs/SYNC-ENGINE.md](docs/SYNC-ENGINE.md).
+
+---
+
+**Built by Juan**
+
 │ dashboard · speaker cards · sync panel · log             │
 └──────────────────────────┬───────────────────────────────┘
                            │ main-thread API
